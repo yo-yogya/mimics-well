@@ -1,5 +1,3 @@
-// Partial canvas scene: plain black backdrop, stars/glow, roofed-well.png, and basic Mimic reactions.
-// Missing: ResizeObserver, emerge animation, particle bursts, slash/shield/feather VFX, reduced motion.
 const scene = $('scene'), ctx = scene.getContext('2d');
 const images = {};
 const ready = Promise.all(['well', 'neutral', 'laugh', 'hurt'].map(name => new Promise((ok, fail) => {
@@ -84,6 +82,5 @@ function frame(now) {
 
 ready.then(() => {
   layout();
-  // BUG: missing ResizeObserver(layout), so window resizing distorts the scene.
   frame(performance.now());
 });

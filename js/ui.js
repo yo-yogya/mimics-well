@@ -52,7 +52,7 @@
       osc.connect(gain).connect(audio.destination);
       osc.start(t);
       osc.stop(t + duration);
-    } catch { /* Audio is optional. */ }
+    } catch {}
   }
   function renderSound() {
     const button = $('sound');
@@ -139,7 +139,6 @@
         {...timing, easing:'steps(1, end)', duration:180, fill:'both'});
       await flip.finished;
     });
-    // Restore input even if a browser cancels a flip mid-deal.
     await Promise.allSettled(animations);
     for (const button of buttons) {
       button.style.zIndex = '';

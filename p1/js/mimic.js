@@ -1,4 +1,3 @@
-// First-draft Mimic AI: tracks overall player move counts only.
 const MOVES = ['Strike', 'Guard', 'Feint'];
 
 function beatMove(move) {
@@ -11,7 +10,6 @@ function createMemory() {
 
 function pickMimicMove(counts) {
   const total = counts[0] + counts[1] + counts[2];
-  // First round or 20% random guess so the Mimic isn't completely static.
   if (total === 0 || Math.random() < 0.2) {
     return Math.floor(Math.random() * 3);
   }

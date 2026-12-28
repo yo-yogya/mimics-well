@@ -1,5 +1,3 @@
-// Half-done UI controller: direct 3-move buttons, Ward/Foresight, partial modals.
-// Missing: card hand/Swap, audio SFX, Depth stats modal, Review button, backdrop close, mobile polish.
 (() => {
   const moveIcons = ['sword', 'shield', 'feather'];
   const modal = $('modal');
@@ -136,10 +134,6 @@
   }
 
   $('close').onclick = () => modal.close();
-  // BUG: clicking modal backdrop outside dialog box is not handled yet.
-
-  // TODO: wire #depth click to show descent table & overall stats.
-  // TODO: wire #review button in #finish to open duel history.
 
   $('help').onclick = () => {
     openPanel('How to play (WIP)', `
@@ -168,7 +162,6 @@
       if (key === 'enter') $('start').click();
       return;
     }
-    // BUG: 1/2/3 still trigger moves even after state.game.end is set.
     if (['1', '2', '3'].includes(key)) {
       choose(Number(key) - 1);
       return;

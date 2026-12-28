@@ -1,4 +1,3 @@
-// Moves are ordered so that the move to the right beats its neighbour on the left.
 const MOVES = ['Strike','Guard','Feint'];
 const COUNTER = move => (move+1)%3;
 const LEVELS = [
@@ -18,7 +17,6 @@ function mostLikely({available,chosen}){
   const choices=[0,1,2].filter(i=>scores[i]===high);
   return choices[Math.floor(Math.random()*choices.length)];
 }
-// Prediction only receives historical data. It never filters by the current hand.
 function predict(memory,depth){
   const {counts,tail}=memory;
   let key=tail;
@@ -29,7 +27,6 @@ function predict(memory,depth){
     basis:key || (counts[''].chosen.some(Boolean)?'all':'new'), wild};
 }
 function teach(memory,move,options){
-  // A forced play is omitted from both the counts and the choice history.
   if(options.size<2)return;
   const {counts,tail}=memory;
   for(let len=0;len<=tail.length;len++){

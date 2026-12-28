@@ -1,4 +1,3 @@
-// Half-done v1 game state: 3 depths + Ward/Foresight, before the card update.
 const KEY = 'mimics-well.v1', HP = 5;
 const COST = {ward: 2, sight: 3};
 
@@ -14,7 +13,6 @@ function blank() {
 function restore() {
   try {
     const value = JSON.parse(localStorage.getItem(KEY));
-    // BUG: shallow save validation does not check corrupted counts or row entries.
     if (value?.version === 1 && value.game) return value;
   } catch {}
   return blank();
@@ -28,7 +26,6 @@ function persist() {
 
 function prepare(g) {
   g.plan = predict(state.memory, g.depth);
-  // BUG: g.charm is not cleared here, so Ward persists across rounds.
 }
 
 function startDuel(depth = 0) {
@@ -60,7 +57,6 @@ function usePower(name) {
 
 function play(move) {
   const g = state.game;
-  // BUG: missing `if (g.end) return;` guard allows extra plays after duel ends.
   if (!Number.isInteger(move) || move < 0 || move > 2) return;
   const plan = g.plan;
   const result = move === plan.move ? 'draw' :
@@ -79,7 +75,6 @@ function play(move) {
     state.stats.duels++;
     if (!g.foe) {
       state.stats.wins++;
-      // BUG: stores 0-indexed depth instead of depth + 1.
       state.stats.best = Math.max(state.stats.best, g.depth);
       if (g.end === 'clear') state.stats.clears++;
     }
@@ -92,5 +87,4 @@ function play(move) {
 }
 
 if (!state.game) startDuel();
-// BUG: calling prepare() on restore re-rolls the Mimic's move after Foresight on page reload.
 else if (!state.game.end) prepare(state.game);

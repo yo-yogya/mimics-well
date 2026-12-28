@@ -40,7 +40,6 @@ function layout(){
   const shadow=bg.createRadialGradient(0,0,wellW*.25,0,0,wellW*.65);
   shadow.addColorStop(0,'#03031bf5');shadow.addColorStop(1,'#03031b00');
   bg.fillStyle=shadow;bg.fillRect(-wellW,-wellW,2*wellW,2*wellW);bg.restore();
-  // Exclude transparent side margins from the roofed sprite's layout.
   bg.drawImage(images.well,250,0,754,1254,(w-wellW)/2,wy,wellW,wellH);
   stage={w,h,wellW,wellH,wy,rim,size,buffer};
 }
@@ -70,13 +69,11 @@ function drawMimic(t){
   const lift=laugh?Math.abs(Math.sin(age*.015))*hit*.115:0;
   const stretch=1+rise+lift-squash*.075-(hurt?hit*.065:0);
   ctx.save();
-  // Only the front edge of the well occludes the shoulders.
   ctx.beginPath();
   ctx.moveTo(0,0);ctx.lineTo(w,0);ctx.lineTo(w,rim-wellW*.052);
   ctx.lineTo(w/2+wellW*.36,rim-wellW*.038);
   ctx.quadraticCurveTo(w/2,rim+wellW*.05,w/2-wellW*.36,rim-wellW*.038);
   ctx.lineTo(0,rim-wellW*.052);ctx.closePath();ctx.clip();
-  // The existing rim clip hides the body as it rises from below the well.
   const progress=quiet ? 1 : Math.min(1,Math.max(0,(t-emergeAt)/700));
   const depth=(1+Math.cos(Math.PI*progress))*.53;
   ctx.translate(w/2+dx*size,rim+size*(.02+depth));
@@ -99,7 +96,6 @@ function drawMimic(t){
     ctx.globalAlpha=1;
   }
 }
-// Draw relative to the rim, so action effects follow the well on resize.
 function drawAction(progress){
   const {w,rim,size}=stage;
   const sprite=actionArt[action];
@@ -117,7 +113,6 @@ function drawAction(progress){
     ctx.restore();
   };
   if(action===0){
-    // Strike leaves a bright, tapered diagonal cut.
     ctx.globalAlpha=1-progress;
     ctx.rotate(-.74);
     for(const [color,thickness] of [['#ff5356',.065],['#fff5b8',.026]]){

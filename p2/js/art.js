@@ -1,4 +1,3 @@
-// Partial pixel-art generator (missing stairs, sound, and swap sprites).
 const $ = id => document.getElementById(id);
 const glyphs = {
   A:'0e11111f111111', B:'1e11111e11111e', C:'0f10101010100f', D:'1e11111111111e', E:'1f10101e10101f', F:'1f10101e101010',

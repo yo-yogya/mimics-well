@@ -1,4 +1,3 @@
-// Basic first-draft combat loop without cards, powers, depths, or persistence.
 (() => {
   const MAX_HP = 5;
   let state;

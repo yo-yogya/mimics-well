@@ -1,4 +1,3 @@
-// The only path that selects an opponent move is prepare(), before input opens.
 const KEY='mimics-well.v1', HP=5, SET_SIZE=5;
 const COST={ward:2,sight:3,swap:1};
 function blank(){
@@ -23,7 +22,6 @@ function validHand(g){
   if(!Array.isArray(g.hand) || !Array.isArray(g.rows))return false;
   const spent=setRound(g)-1+(g.end?1:0);
   if(g.hand.length!==SET_SIZE-spent || g.rows.length!==g.round-1+(g.end?1:0))return false;
-  // Verify the original deal even if a swap removed the only copy of a move.
   const cards=g.hand.concat(g.rows.slice(g.rows.length-spent).map(row=>({slot:row.slot,move:row.player,original:row.original})));
   return cards.every(c=>validMove(c?.move) && validMove(c.original ?? c.move) &&
     Number.isInteger(c.slot) && c.slot>=0 && c.slot<SET_SIZE) &&

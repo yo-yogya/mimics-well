@@ -1,4 +1,3 @@
-// Pre-card Mimic memory: stores flat [Strike, Guard, Feint] counts per context suffix.
 const MOVES = ['Strike', 'Guard', 'Feint'];
 const COUNTER = move => (move + 1) % 3;
 const LEVELS = [

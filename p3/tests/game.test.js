@@ -1,4 +1,3 @@
-// Run the browser scripts together, with a fresh storage area per test.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
@@ -17,7 +16,6 @@ function load(storage = new Map()) {
   return runInNewContext(scripts + '\n({ state, play, startDuel, usePower, predict, teach, surge, deal, powerCost })', {localStorage});
 }
 
-// Script the opponent to exercise a particular outcome with a real card.
 function resolve(duel, outcome) {
   const g = duel.state.game;
   const card = g.hand[0];

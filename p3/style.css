@@ -54,7 +54,6 @@ nav{display:flex;gap:clamp(7px,1vw,14px)}
 .last:not(:empty){padding:.22em .7em;background:#0a0b2cdd;border:1px solid #8c91ce80;border-radius:4px}
 .last canvas{width:1.3em}
 .last.reveal{color:var(--ice);box-shadow:0 0 9px #3faff7}
-/* Leave the space between the round banner and health bars for three lines. */
 #bubble{
  position:absolute;left:calc(50% + 19vh);bottom:70%;width:max-content;
  max-width:min(38vh,calc(47vw - 19vh));padding:.5em .92em;

@@ -99,4 +99,3 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
 td,th{padding:6px 2px;border-bottom:1px solid #67639655}
 th{color:var(--gold)}
 td.hit{color:#89ffe1}td.hurt{color:#ff9684}
-/* TODO: add mobile / portrait / short-viewport responsive breakpoints */
