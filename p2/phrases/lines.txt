@@ -1,0 +1,5 @@
+# Draft phrases for the Mimic's speech bubble (WIP)
+# TODO: expand into 3-line poems + short whispers and wire loader/inline pool
+
+You fall into a pattern...
+The water remembers.

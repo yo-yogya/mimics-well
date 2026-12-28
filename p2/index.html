@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c26">
+  <title>The Mimic’s Well</title>
+  <link rel="icon" href="assets/neutral.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="js/mimic.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/art.js"></script>
+  <script defer src="js/scene.js"></script>
+  <script defer src="js/ui.js"></script>
+</head>
+<body>
+<main id="board" class="waiting">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header>
+    <button class="utility depth" id="depth" title="Descent stats (TODO)"><span id="floor">Depth 1/3</span></button>
+    <h1 aria-label="The Mimic’s Well"><canvas id="logo" aria-hidden="true"></canvas></h1>
+    <nav aria-label="Game tools">
+      <button class="utility" id="journal" title="Duel history (H)" aria-label="Duel history"><i data-art="book"></i></button>
+      <button class="utility" id="sound" title="Sound (WIP)" aria-label="Sound not implemented" disabled>♪</button>
+      <button class="utility" id="help" title="How to play (?)" aria-label="How to play"><i data-art="help"></i></button>
+    </nav>
+  </header>
+  <div class="round ribbon" aria-live="polite">
+    <span id="round">Round 1</span><span id="surge" hidden>Double damage</span>
+  </div>
+  <section class="fighter you" aria-label="Player">
+    <h2 data-pixel="YOU">You</h2>
+    <div class="life" id="hp"></div>
+    <div class="last" id="playerMove"></div>
+  </section>
+  <section class="fighter enemy" aria-label="The Mimic">
+    <h2 data-pixel="MIMIC">Mimic</h2>
+    <div class="life" id="foe"></div>
+    <div class="last" id="enemyMove"></div>
+  </section>
+  <div id="bubble" hidden></div>
+  <div id="intro">
+    <button id="start" class="primary" disabled>Start duel</button>
+  </div>
+  <div class="combat">
+    <div class="report" role="status" aria-live="polite">
+      <div class="ribbon" id="result"></div>
+      <div id="thought"></div>
+    </div>
+    <div id="moves" role="group" aria-label="Your moves"></div>
+    <div id="powers">
+      <div class="meter"><span>Focus</span><div id="charge"></div></div>
+      <button class="power" id="ward" title="Block damage this round (Q)"><i data-art="ward"></i>Ward <span class="cost">2<i data-art="gem"></i></span></button>
+      <button class="power" id="sight" title="Reveal the Mimic’s move (E)"><i data-art="eye"></i>Foresight <span class="cost">3<i data-art="gem"></i></span></button>
+    </div>
+    <div id="finish" hidden>
+      <button id="next" class="primary"></button>
+      <button class="secondary" id="review">Review duel</button>
+    </div>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <button id="close" aria-label="Close">×</button>
+  <h2 id="heading"></h2>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

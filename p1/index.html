@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Mimic's Well (Draft 1)</title>
+  <link rel="icon" href="assets/neutral.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="js/mimic.js"></script>
+  <script defer src="js/game.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>The Mimic's Well</h1>
+      <p id="roundLabel">Round 1</p>
+    </header>
+
+    <section class="hud" aria-label="Health">
+      <div class="stat">
+        <span class="label">You</span>
+        <span class="hearts" id="playerHp" aria-live="polite"></span>
+      </div>
+      <div class="stat">
+        <span class="label">Mimic</span>
+        <span class="hearts" id="mimicHp" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="well-stage" aria-label="Arena">
+      <div class="mimic-clip">
+        <img id="mimicSprite" src="assets/neutral.png" alt="The Mimic">
+      </div>
+      <img class="well-img" src="assets/roofed-well.png" alt="Roofed stone well">
+    </section>
+
+    <section class="status-box" aria-live="polite">
+      <h2 id="outcome">Choose your move</h2>
+      <p id="detail">Strike beats Feint · Feint beats Guard · Guard beats Strike</p>
+      <p id="lastRound" class="last-round"></p>
+    </section>
+
+    <section class="controls" id="moveButtons" aria-label="Moves">
+      <button type="button" class="move-btn strike" data-move="0">
+        <strong>Strike</strong>
+        <small>Beats Feint</small>
+      </button>
+      <button type="button" class="move-btn guard" data-move="1">
+        <strong>Guard</strong>
+        <small>Beats Strike</small>
+      </button>
+      <button type="button" class="move-btn feint" data-move="2">
+        <strong>Feint</strong>
+        <small>Beats Guard</small>
+      </button>
+    </section>
+
+    <section class="controls hidden" id="endControls">
+      <button type="button" class="restart-btn" id="restartBtn">Play Again</button>
+    </section>
+  </main>
+</body>
+</html>
